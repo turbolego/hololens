@@ -32,6 +32,8 @@
     background: #06111f;
     border: 1px solid #1b3b57;
     padding: 1px 4px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
   }
 
   .wrap {
@@ -285,6 +287,7 @@
     border-collapse: collapse;
     font-size: 16px;
     margin: 12px 0 18px;
+    table-layout: fixed;
   }
 
   th, td {
@@ -292,6 +295,8 @@
     padding: 10px;
     text-align: left;
     vertical-align: top;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
   }
 
   th {
@@ -312,6 +317,51 @@
 
   .specs td {
     background: #0d1c2e;
+  }
+
+  .tabs {
+    margin: 0 0 8px;
+  }
+
+  .tab-labels {
+    overflow: hidden;
+    border-bottom: 2px solid #1b3b57;
+  }
+
+  .tab {
+    float: left;
+    background: #0b2233;
+    color: #a9c2d4;
+    border: 1px solid #1b3b57;
+    border-bottom: 0;
+    padding: 12px 16px;
+    margin: 0 8px -2px 0;
+    font: 600 17px/1.2 "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .tab:hover {
+    color: #ffffff;
+    background: #12324a;
+  }
+
+  .tab.active {
+    background: #00b2f0;
+    color: #00131f;
+    border-color: #00b2f0;
+  }
+
+  .tab-panel {
+    display: none;
+    background: #0d1c2e;
+    border: 1px solid #1b3b57;
+    border-radius: 0 0 10px 10px;
+    padding: 20px;
+  }
+
+  .tab-panel.active {
+    display: block;
   }
 
   .back-top {
@@ -356,6 +406,30 @@
       font-size: 17px;
       padding: 12px 14px;
     }
+
+    .tab {
+      font-size: 15px;
+      padding: 10px 12px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .tab-labels {
+      display: block;
+      border-bottom: 0;
+    }
+
+    .tab {
+      float: none;
+      width: 100%;
+      margin: 0 0 6px 0;
+      border: 1px solid #1b3b57;
+      border-radius: 6px;
+    }
+
+    .tab.active {
+      border-color: #00b2f0;
+    }
   }
 </style>
 </head>
@@ -365,10 +439,10 @@
   <header>
     <div class="kicker">Microsoft HoloLens (1st gen) &middot; Edge Legacy 1809</div>
     <h1>HoloLens 1 Sideload Hub</h1>
-    <p class="lede">Direct downloads for the Turbolego HoloLens 1 apps, with the certificates and framework dependencies they need. This page is built for the old Edge browser inside the headset &mdash; no modern JavaScript, no web fonts, no service worker.</p>
+    <p class="lede">The app list is first and checks GitHub Releases for the latest package. Browser compatibility, device facts and sideload steps are in the tabs below. This page is built for the old Edge browser inside the headset &mdash; no modern JavaScript, no web fonts, no service worker.</p>
     <div class="buttons">
       <a class="btn" href="#apps">Jump to apps</a>
-      <a class="btn secondary" href="#sideload">Sideload instructions</a>
+      <a class="btn secondary" href="#info">Information tabs</a>
     </div>
     <div class="badges">
       <span class="badge">Edge Legacy 1809</span>
@@ -378,118 +452,92 @@
     </div>
   </header>
 
-  <section id="target">
-    <h2>Before you download: this page is for Edge Legacy on HoloLens 1</h2>
-
-    <div class="panel">
-      <p>HoloLens 1 runs Windows Holographic (a 32-bit Windows 10 variant) and Edge Legacy (EdgeHTML) up to version 18 / build 1809. It never received the Chromium-based Microsoft Edge; that requires HoloLens 2 on Windows Holographic 21H1 or later. Edge Legacy support ended in March 2021.</p>
-      <p>This page uses plain HTML5, CSS3 and ES5 JavaScript. It does not use ES modules, fetch/async, service workers, WebAssembly, WebXR, web fonts, or modern CSS features that Edge 1809 lacks. If something looks wrong in a modern browser, test it in the headset before relying on it.</p>
-      <div id="browserStatus" class="status">Browser check needs JavaScript. The page itself is static and works without it.</div>
-      <noscript><p class="tiny">The browser check needs JavaScript. The page itself is static and still works without it.</p></noscript>
-    </div>
-
-    <h3>Device and platform facts</h3>
-    <table class="specs">
-      <tr><th>Processor</th><td>Intel Atom x5-Z8100 (32-bit) plus the Microsoft Holographic Processing Unit (HPU 1.0)</td></tr>
-      <tr><th>Memory / storage</th><td>2 GB total system RAM (1 GB SoC / 1 GB HPU) and 64 GB flash storage</td></tr>
-      <tr><th>Display</th><td>See-through waveguide lenses, two 16:9 HD light engines, 1268 &times; 720 per eye</td></tr>
-      <tr><th>Connectivity</th><td>Wi-Fi 802.11ac and Bluetooth 4.1 LE</td></tr>
-      <tr><th>Browser</th><td>Edge Legacy (EdgeHTML UWP), up to version 18 / 1809; no Chromium Edge</td></tr>
-      <tr><th>OS</th><td>Windows Holographic, a 32-bit Windows 10 variant; app targets 10.0.17763 (1809) or later</td></tr>
-      <tr><th>Input</th><td>Gaze + air tap / bloom, voice commands, Bluetooth keyboard or mouse, or the HoloLens Clicker</td></tr>
-    </table>
-
-    <div class="info">
-      <strong>Opening this page in the headset:</strong> open Edge, type <code>https://turbolego.github.io/hololens/</code> and air tap. Use the Share button for the HoloLens share picker (including Nearby Sharing for web content). Gaze + air tap, a paired Bluetooth keyboard/mouse, or the clicker all work.
-    </div>
-
-    <p class="tiny">Platform notes: <a href="https://learn.microsoft.com/en-us/hololens/hololens-new-edge">HoloLens and the new Edge</a> &middot; <a href="https://learn.microsoft.com/en-us/previous-versions/mixed-reality/hololens-1/hololens1-hardware">HoloLens 1 hardware</a> &middot; <a href="https://learn.microsoft.com/en-us/previous-versions/mixed-reality/hololens-1/holographic-custom-apps">Custom apps / sideloading</a> &middot; <a href="https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/using-the-windows-device-portal">Windows Device Portal</a></p>
-  </section>
-
   <section id="apps">
-    <h2>Apps with direct download links</h2>
-    <p>Latest releases as of <strong>15 Dec 2026</strong>. All packages are x86 and target <code>Windows.Holographic</code> 10.0.17763 (1809) unless noted. The links below are direct file downloads from GitHub Releases; they are not in-page installers. HoloLens 1 has no App Installer &mdash; use Device Portal or Visual Studio.</p>
+    <h2>Apps &mdash; latest releases</h2>
+    <p class="small">The page checks GitHub Releases on load and updates the version, date, package link, release notes and any dependency/certificate assets included in the newer release. If the check fails, the static versions above remain. All packages are x86 and target <code>Windows.Holographic</code> 10.0.17763 (1809) unless noted. The links are direct file downloads from GitHub Releases; they are not in-page installers. HoloLens 1 has no App Installer &mdash; use Device Portal or Visual Studio.</p>
+    <p class="small"><span id="releaseAsOf">Latest releases as of 15 Dec 2026 (static fallback).</span> <a href="#" id="refreshVersions">Check now</a></p>
+    <div id="releaseStatus" class="status">Release check needs JavaScript. Static versions above are shown.</div>
 
     <div class="cards">
 
-      <article class="card">
-        <h3>HololensIKEA <span class="ver">v1.0.35.0</span></h3>
-        <p class="meta">16 Sep 2026 &middot; 3,764,406 bytes (3.8 MB) &middot; .appx &middot; x86</p>
+      <article class="card" data-app-card="ikea">
+        <h3>HololensIKEA <span class="ver" data-version>v1.0.35.0</span></h3>
+        <p class="meta"><span data-date>16 Sep 2026</span> &middot; <span data-size>3,764,406 bytes (3.8 MB)</span> &middot; <span data-format>.appx</span> &middot; x86</p>
         <p>Loads IKEA product pages from a bookmark list, downloads Draco-compressed GLB models at runtime, and places them as movable, rotatable holograms. Gaze + air tap moves and rotates; voice commands such as &ldquo;BILLY&rdquo; queue a product.</p>
         <ul class="tight">
           <li>Direct3D 11 / UWP, x86, .NET Native 2.2.</li>
           <li>Educational hobby project. Not affiliated with IKEA; no IKEA models are bundled.</li>
         </ul>
         <div class="buttons">
-          <a class="btn" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_1.0.35.0_x86.appx">Download .appx (3.8 MB)</a>
-          <a class="btn secondary" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_1.0.35.0_x86_sideload_bundle.zip">Full sideload bundle (25.4 MB)</a>
+          <a class="btn" data-app-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_1.0.35.0_x86.appx">Download .appx (3.8 MB)</a>
+          <a class="btn secondary" data-bundle-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_1.0.35.0_x86_sideload_bundle.zip">Full sideload bundle (25.4 MB)</a>
         </div>
         <p class="tiny">The bundle includes the app, the .NET Native 2.2 / VCLibs dependencies and the Turbolego test certificate. If you install manually, use the x86 files. The appx declares dependencies on VCLibs 14.00 and .NET Native Framework/Runtime 2.2.</p>
         <p class="tiny">
-          <a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Certificate (.cer)</a> &middot;
-          <a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Framework.2.2.appx">.NET Native Framework 2.2</a> &middot;
-          <a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Runtime.2.2.appx">Runtime 2.2</a> &middot;
-          <a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a> &middot;
+          <a data-cert-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Certificate (.cer)</a> &middot;
+          <a data-dep-link="framework22" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Framework.2.2.appx">.NET Native Framework 2.2</a> &middot;
+          <a data-dep-link="runtime22" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Runtime.2.2.appx">Runtime 2.2</a> &middot;
+          <a data-dep-link="vclibs" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a> &middot;
           <a href="https://github.com/turbolego/HololensIKEA">Source</a> &middot;
-          <a href="https://github.com/turbolego/HololensIKEA/releases/tag/v1.0.35.0">Release notes</a>
+          <a data-release-link href="https://github.com/turbolego/HololensIKEA/releases/tag/v1.0.35.0">Release notes</a>
         </p>
       </article>
 
-      <article class="card">
-        <h3>HololensSatelliteViewer <span class="ver">v1.0.7.0</span></h3>
-        <p class="meta">09 Sep 2026 &middot; 896,134 bytes (0.9 MB) &middot; .appx &middot; x86</p>
+      <article class="card" data-app-card="satellite">
+        <h3>HololensSatelliteViewer <span class="ver" data-version>v1.0.7.0</span></h3>
+        <p class="meta"><span data-date>09 Sep 2026</span> &middot; <span data-size>896,134 bytes (0.9 MB)</span> &middot; <span data-format>.appx</span> &middot; x86</p>
         <img class="shot" src="assets/satellite.jpg" alt="HoloLens Satellite Viewer showing satellites and a data panel above the user">
         <p>Real-time satellite tracker. It fetches Two-Line Element data from CelesTrak, uses the device GPS/OS location, and draws the closest satellites as holographic cubes above you with a text panel and floor compass radar. Custom Direct3D 11 / SharpDX.</p>
         <div class="buttons">
-          <a class="btn" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.7.0/HololensSatelliteViewer_1.0.7.0_x86.appx">Download .appx (0.9 MB)</a>
-          <a class="btn secondary" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.NET.Native.Framework.1.7.appx">.NET Native Framework 1.7</a>
-          <a class="btn secondary" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.NET.Native.Runtime.1.7.appx">Runtime 1.7</a>
-          <a class="btn secondary" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a>
+          <a class="btn" data-app-link href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.7.0/HololensSatelliteViewer_1.0.7.0_x86.appx">Download .appx (0.9 MB)</a>
+          <a class="btn secondary" data-dep-link="framework17" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.NET.Native.Framework.1.7.appx">.NET Native Framework 1.7</a>
+          <a class="btn secondary" data-dep-link="runtime17" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.NET.Native.Runtime.1.7.appx">Runtime 1.7</a>
+          <a class="btn secondary" data-dep-link="vclibs" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a>
         </div>
-        <p class="tiny">v1.0.7 ships only the appx. It declares dependencies on .NET Native 1.7 Framework/Runtime and VCLibs 14.00; those files are published in the v1.0.1 release. Install the dependency pack once, then the app. The same 1.7 pack is used by HololensAirplaneViewer.</p>
+        <p class="tiny">The release may ship only the appx. If the dependency links above point to v1.0.1, that pack supplies the .NET Native 1.7 Framework/Runtime and VCLibs 14.00 that the manifest requires. Install the dependency pack first, then the app. The same 1.7 pack is used by HololensAirplaneViewer.</p>
         <p class="tiny">
-          <a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Certificate (.cer)</a> &middot;
+          <a data-cert-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Certificate (.cer)</a> &middot;
           <a href="https://github.com/turbolego/HololensSatelliteViewer">Source</a> &middot;
-          <a href="https://github.com/turbolego/HololensSatelliteViewer/releases/tag/v1.0.7.0">v1.0.7 notes</a> &middot;
+          <a data-release-link href="https://github.com/turbolego/HololensSatelliteViewer/releases/tag/v1.0.7.0">Release notes</a> &middot;
           <a href="https://github.com/turbolego/HololensSatelliteViewer/releases/tag/v1.0.1">v1.0.1 dependency pack</a>
         </p>
       </article>
 
-      <article class="card">
-        <h3>HololensAirplaneViewer <span class="ver">v1.0.19.0</span></h3>
-        <p class="meta">08 Oct 2026 &middot; 1,145,728 bytes (1.1 MB) &middot; .appx &middot; x86</p>
+      <article class="card" data-app-card="airplane">
+        <h3>HololensAirplaneViewer <span class="ver" data-version>v1.0.19.0</span></h3>
+        <p class="meta"><span data-date>08 Oct 2026</span> &middot; <span data-size>1,145,728 bytes (1.1 MB)</span> &middot; <span data-format>.appx</span> &middot; x86</p>
         <img class="shot" src="assets/airplane.jpg" alt="HoloLens Airplane Viewer showing aircraft markers and a data panel above the user">
         <p>Real-time airplane tracker. It fetches ADS-B state vectors from OpenSky, uses OS-inferred GPS location (HoloLens 1 has no dedicated GPS chip), and marks the closest aircraft as holographic cubes above you with a text panel. Custom Direct3D 11 / SharpDX.</p>
         <div class="buttons">
-          <a class="btn" href="https://github.com/turbolego/HololensAirplaneViewer/releases/download/v1.0.19.0/HololensAirplaneViewer_1.0.19.0_x86.appx">Download .appx (1.1 MB)</a>
-          <a class="btn secondary" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.NET.Native.Framework.1.7.appx">.NET Native Framework 1.7</a>
-          <a class="btn secondary" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.NET.Native.Runtime.1.7.appx">Runtime 1.7</a>
-          <a class="btn secondary" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a>
+          <a class="btn" data-app-link href="https://github.com/turbolego/HololensAirplaneViewer/releases/download/v1.0.19.0/HololensAirplaneViewer_1.0.19.0_x86.appx">Download .appx (1.1 MB)</a>
+          <a class="btn secondary" data-dep-link="framework17" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.NET.Native.Framework.1.7.appx">.NET Native Framework 1.7</a>
+          <a class="btn secondary" data-dep-link="runtime17" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.NET.Native.Runtime.1.7.appx">Runtime 1.7</a>
+          <a class="btn secondary" data-dep-link="vclibs" href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.1/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a>
         </div>
-        <p class="tiny">v1.0.19 ships only the appx. It declares dependencies on .NET Native 1.7 Framework/Runtime and VCLibs 14.00; the 1.7 dependency pack is published with HololensSatelliteViewer v1.0.1. Install the dependency pack first, then the app.</p>
+        <p class="tiny">The release may ship only the appx. If the dependency links above point to HololensSatelliteViewer v1.0.1, that pack supplies the .NET Native 1.7 Framework/Runtime and VCLibs 14.00 that the manifest requires. Install the dependency pack first, then the app.</p>
         <p class="tiny">
-          <a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Certificate (.cer)</a> &middot;
+          <a data-cert-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Certificate (.cer)</a> &middot;
           <a href="https://github.com/turbolego/HololensAirplaneViewer">Source</a> &middot;
-          <a href="https://github.com/turbolego/HololensAirplaneViewer/releases/tag/v1.0.19.0">Release notes</a>
+          <a data-release-link href="https://github.com/turbolego/HololensAirplaneViewer/releases/tag/v1.0.19.0">Release notes</a>
         </p>
       </article>
 
-      <article class="card">
-        <h3>HololensHermes <span class="ver">v1.0.36.0</span></h3>
-        <p class="meta">14 Dec 2026 &middot; 20,224,085 bytes (20.2 MB) &middot; .msix &middot; x86</p>
+      <article class="card" data-app-card="hermes">
+        <h3>HololensHermes <span class="ver" data-version>v1.0.38.0</span></h3>
+        <p class="meta"><span data-date>15 Dec 2026</span> &middot; <span data-size>20,149,097 bytes (20.1 MB)</span> &middot; <span data-format>.msix</span> &middot; x86</p>
         <p>Spatial assistant / Hermes agent prototype. Direct3D holographic UI with venue selection, calibration, floor-plan and target-marker components, plus an experimental Telegram/TDLib conversation client (phone number + login code, or QR). Incoming .zip hologram packages can be validated and rendered as GLB triangle meshes.</p>
         <div class="buttons">
-          <a class="btn" href="https://github.com/turbolego/HololensHermes/releases/download/v1.0.36.0/HololensHermes_1.0.36.0_x86.msix">Download .msix (20.2 MB)</a>
+          <a class="btn" data-app-link href="https://github.com/turbolego/HololensHermes/releases/download/v1.0.38.0/HololensHermes_1.0.38.0_x86.msix">Download .msix (20.1 MB)</a>
           <a class="btn secondary" href="https://github.com/turbolego/HololensHermes">Source</a>
-          <a class="btn secondary" href="https://github.com/turbolego/HololensHermes/releases/tag/v1.0.36.0">Release notes</a>
+          <a class="btn secondary" data-release-link href="https://github.com/turbolego/HololensHermes/releases/tag/v1.0.38.0">Release notes</a>
         </div>
         <div class="warn">
-          <strong>Experimental, not a finished chat client.</strong> The README calls it an incomplete prototype: the Telegram client is implemented but not verified on hardware with a real account. It needs your own Telegram API ID/hash and login. The manifest also requires VCLibs 14.00 and .NET Native 2.2 Framework/Runtime; the release only publishes the .msix, so install those dependencies first (the same 2.2 files as HololensIKEA). The release is signed with a per-build self-signed certificate that CI does not publish; if installation stops on a certificate error, build/sign from source or extract the signing certificate from the package.
+          <strong>Experimental, not a finished chat client.</strong> The README calls it an incomplete prototype: the Telegram client is implemented but not verified on hardware with a real account. It needs your own Telegram API ID/hash and login. The manifest requires VCLibs 14.00 and .NET Native 2.2 Framework/Runtime; the release may publish only the .msix, so install those dependencies first if they are not included (the 2.2 files from HololensIKEA are the fallback). The release is signed with a per-build self-signed certificate that CI does not publish; if installation stops on a certificate error, build/sign from source or extract the signing certificate from the package.
         </div>
         <p class="tiny">
-          <a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Framework.2.2.appx">.NET Native Framework 2.2</a> &middot;
-          <a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Runtime.2.2.appx">Runtime 2.2</a> &middot;
-          <a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a> &middot;
+          <a data-dep-link="framework22" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Framework.2.2.appx">.NET Native Framework 2.2</a> &middot;
+          <a data-dep-link="runtime22" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Runtime.2.2.appx">Runtime 2.2</a> &middot;
+          <a data-dep-link="vclibs" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a> &middot;
           <a href="https://github.com/turbolego/HololensHermes">Source</a>
         </p>
       </article>
@@ -497,9 +545,103 @@
     </div>
   </section>
 
+  <section id="info">
+    <h2>Information</h2>
+
+    <div class="tabs">
+      <div class="tab-labels">
+        <button type="button" class="tab active" id="tab-browser" onclick="showTab('browser')">Browser &amp; compatibility</button>
+        <button type="button" class="tab" id="tab-device" onclick="showTab('device')">Device facts</button>
+        <button type="button" class="tab" id="tab-sideload" onclick="showTab('sideload')">Sideload</button>
+      </div>
+
+      <div class="tab-panel active" id="panel-browser">
+        <h3>Before you download: this page is for Edge Legacy on HoloLens 1</h3>
+        <div class="panel">
+          <p>HoloLens 1 runs Windows Holographic (a 32-bit Windows 10 variant) and Edge Legacy (EdgeHTML) up to version 18 / build 1809. It never received the Chromium-based Microsoft Edge; that requires HoloLens 2 on Windows Holographic 21H1 or later. Edge Legacy support ended in March 2021.</p>
+          <p>This page uses plain HTML5, CSS3 and ES5 JavaScript. It does not use ES modules, fetch/async, service workers, WebAssembly, WebXR, web fonts, or modern CSS features that Edge 1809 lacks. If something looks wrong in a modern browser, test it in the headset before relying on it.</p>
+          <div id="browserStatus" class="status">Browser check needs JavaScript. The page itself is static and works without it.</div>
+          <noscript><p class="tiny">The browser check needs JavaScript. The page itself is static and still works without it.</p></noscript>
+        </div>
+
+        <div class="info">
+          <strong>Opening this page in the headset:</strong> open Edge, type <code>https://turbolego.github.io/hololens/</code> and air tap. Use the Share button for the HoloLens share picker (including Nearby Sharing for web content). Gaze + air tap, a paired Bluetooth keyboard/mouse, or the clicker all work.
+        </div>
+
+        <p class="tiny">Platform notes: <a href="https://learn.microsoft.com/en-us/hololens/hololens-new-edge">HoloLens and the new Edge</a> &middot; <a href="https://learn.microsoft.com/en-us/previous-versions/mixed-reality/hololens-1/hololens1-hardware">HoloLens 1 hardware</a> &middot; <a href="https://learn.microsoft.com/en-us/previous-versions/mixed-reality/hololens-1/holographic-custom-apps">Custom apps / sideloading</a> &middot; <a href="https://learn.microsoft.com/en-us/windows/mixed-reality/develop/advanced-concepts/using-the-windows-device-portal">Windows Device Portal</a></p>
+      </div>
+
+      <div class="tab-panel" id="panel-device">
+        <h3>Device and platform facts</h3>
+        <table class="specs">
+          <tr><th>Processor</th><td>Intel Atom x5-Z8100 (32-bit) plus the Microsoft Holographic Processing Unit (HPU 1.0)</td></tr>
+          <tr><th>Memory / storage</th><td>2 GB total system RAM (1 GB SoC / 1 GB HPU) and 64 GB flash storage</td></tr>
+          <tr><th>Display</th><td>See-through waveguide lenses, two 16:9 HD light engines, 1268 &times; 720 per eye</td></tr>
+          <tr><th>Connectivity</th><td>Wi-Fi 802.11ac and Bluetooth 4.1 LE</td></tr>
+          <tr><th>Browser</th><td>Edge Legacy (EdgeHTML UWP), up to version 18 / 1809; no Chromium Edge</td></tr>
+          <tr><th>OS</th><td>Windows Holographic, a 32-bit Windows 10 variant; app targets 10.0.17763 (1809) or later</td></tr>
+          <tr><th>Input</th><td>Gaze + air tap / bloom, voice commands, Bluetooth keyboard or mouse, or the HoloLens Clicker</td></tr>
+        </table>
+      </div>
+
+      <div class="tab-panel" id="panel-sideload">
+        <h3>How to sideload on HoloLens 1</h3>
+
+        <div class="warn">
+          <strong>App Installer is not available on HoloLens 1.</strong> Ignore HoloLens 2 &ldquo;App Installer&rdquo; guides. The supported sideload paths for HoloLens 1 are the Windows Device Portal or deployment from Visual Studio.
+        </div>
+
+        <ol>
+          <li>
+            <strong>Enable Developer Mode and Device Portal on the headset.</strong>
+            Open Settings &gt; Update &amp; Security &gt; For developers. Turn on Developer Mode. If the option is grayed out, sign in as an administrator (multi-user devices may require an admin account). Scroll down and turn on Device Portal.
+          </li>
+          <li>
+            <strong>Find the headset IP address.</strong>
+            Go to Settings &gt; Network &amp; Internet &gt; Wi-Fi &gt; Advanced options (or Hardware properties) and note the IP address.
+          </li>
+          <li>
+            <strong>Connect from a PC.</strong>
+            On a PC browser, open <code>https://&lt;HOLOLENS-IP&gt;</code>. Accept the self-signed certificate warning. Create a Device Portal username and password, using the PIN shown on the HoloLens when prompted.
+          </li>
+          <li>
+            <strong>Install the test certificate (once).</strong>
+            In Device Portal, open the Apps / Apps manager page, find Deploy apps &gt; Install Certificate, choose <code>HololensIKEA_TemporaryKey.cer</code>, and install it. This installs the Turbolego test certificate (CN=BB1A7F2A-A87C-44C8-8C14-84C6486E7E75). Only install certificates you trust, on your own device.
+          </li>
+          <li>
+            <strong>Install dependencies, then the app.</strong>
+            In Device Portal, open Apps &gt; Deploy apps / App Package and choose the app&rsquo;s <code>.appx</code> or <code>.msix</code>. If prompted, include the dependency files and the certificate. If the app fails, install the dependency pack first (VCLibs 14.00 plus the matching .NET Native Framework/Runtime), then install the app again. All packages are x86; HoloLens 1 takes x86 only.
+          </li>
+          <li>
+            <strong>Launch it.</strong>
+            When installation finishes, open Start &gt; All apps and launch the app. If it does not appear, check the installation result and the package name/version.
+          </li>
+          <li>
+            <strong>If it fails.</strong>
+            <ul>
+              <li>&ldquo;Dependency not found&rdquo; &mdash; install the listed dependency pack first, then retry the app.</li>
+              <li>&ldquo;Certificate&rdquo; or &ldquo;publisher&rdquo; error &mdash; install the matching .cer and retry. For Hermes, use its own signing certificate or build/sign from source.</li>
+              <li>&ldquo;Architecture&rdquo; error &mdash; use the x86 package, not x64/arm64.</li>
+              <li>&ldquo;Already installed&rdquo; or update error &mdash; uninstall the old version or use update/repair; the package family name must match.</li>
+              <li>Still stuck &mdash; deploy from Visual Studio 2022 with the HoloLens 1 / UWP workload to Remote Machine, or use <code>WinAppDeployCmd.exe</code> over USB.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Browser downloads are not one-click installs.</strong>
+            These are direct file links. Download on a PC and use Device Portal&rsquo;s app picker/upload, or copy the files to the headset over USB/Device Portal. The headset browser can download files, but tapping a downloaded .appx in HoloLens 1 is not the reliable install path.
+          </li>
+        </ol>
+
+        <div class="info">
+          <strong>Visual Studio alternative:</strong> open the app solution, set the build configuration to Master/x86/Remote Machine, point Remote Machine at the headset IP, and deploy. Visual Studio installs the app and launches it. This is useful when Device Portal dependency handling is awkward.
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="deps">
     <h2>Dependencies and certificate</h2>
-    <p>Install the dependency packages before the app if the app installer reports a missing dependency. All versions below are what the published manifests require. The Turbolego test certificate is the same publisher identity for HololensIKEA, HololensSatelliteViewer and HololensAirplaneViewer.</p>
+    <p>Install the dependency packages before the app if the app installer reports a missing dependency. All versions below are what the published manifests require. The Turbolego test certificate is the same publisher identity for HololensIKEA, HololensSatelliteViewer and HololensAirplaneViewer. The app cards above link to the assets included in the newest release when they are present; otherwise they use the curated fallback releases listed here.</p>
 
     <table>
       <thead>
@@ -546,63 +688,10 @@
     </table>
 
     <div class="danger">
-      <strong>Hermes certificate:</strong> the v1.0.36.0 .msix is signed with a different, per-build self-signed certificate (CN=8388F87F-3AFB-49F1-B35B-3E069B68EEAE), and CI does not publish that certificate. If the installer refuses the package on a certificate error, build and sign from the repository or extract the signing certificate from the .msix. Do not install a certificate you do not trust.
+      <strong>Hermes certificate:</strong> Hermes .msix releases are signed with a per-build, self-signed certificate (v1.0.36.0 used CN=8388F87F-3AFB-49F1-B35B-3E069B68EEAE), and CI does not publish that certificate. If the installer refuses the package on a certificate error, build and sign from the repository or extract the signing certificate from the .msix. Do not install a certificate you do not trust.
     </div>
 
     <p class="tiny">Certificate file: <code>HololensIKEA_TemporaryKey.cer</code>, subject/issuer <code>CN=BB1A7F2A-A87C-44C8-8C14-84C6486E7E75</code>, self-signed, valid from 16 Sep 2026 to 16 Sep 2027. It is a local sideload test certificate, not a public CA certificate.</p>
-  </section>
-
-  <section id="sideload">
-    <h2>How to sideload on HoloLens 1</h2>
-
-    <div class="warn">
-      <strong>App Installer is not available on HoloLens 1.</strong> Ignore HoloLens 2 &ldquo;App Installer&rdquo; guides. The supported sideload paths for HoloLens 1 are the Windows Device Portal or deployment from Visual Studio.
-    </div>
-
-    <ol>
-      <li>
-        <strong>Enable Developer Mode and Device Portal on the headset.</strong>
-        Open Settings &gt; Update &amp; Security &gt; For developers. Turn on Developer Mode. If the option is grayed out, sign in as an administrator (multi-user devices may require an admin account). Scroll down and turn on Device Portal.
-      </li>
-      <li>
-        <strong>Find the headset IP address.</strong>
-        Go to Settings &gt; Network &amp; Internet &gt; Wi-Fi &gt; Advanced options (or Hardware properties) and note the IP address.
-      </li>
-      <li>
-        <strong>Connect from a PC.</strong>
-        On a PC browser, open <code>https://&lt;HOLOLENS-IP&gt;</code>. Accept the self-signed certificate warning. Create a Device Portal username and password, using the PIN shown on the HoloLens when prompted.
-      </li>
-      <li>
-        <strong>Install the test certificate (once).</strong>
-        In Device Portal, open the Apps / Apps manager page, find Deploy apps &gt; Install Certificate, choose <code>HololensIKEA_TemporaryKey.cer</code>, and install it. This installs the Turbolego test certificate (CN=BB1A7F2A-A87C-44C8-8C14-84C6486E7E75). Only install certificates you trust, on your own device.
-      </li>
-      <li>
-        <strong>Install dependencies, then the app.</strong>
-        In Device Portal, open Apps &gt; Deploy apps / App Package and choose the app&rsquo;s <code>.appx</code> or <code>.msix</code>. If prompted, include the dependency files and the certificate. If the app fails, install the dependency pack first (VCLibs 14.00 plus the matching .NET Native Framework/Runtime), then install the app again. All packages are x86; HoloLens 1 takes x86 only.
-      </li>
-      <li>
-        <strong>Launch it.</strong>
-        When installation finishes, open Start &gt; All apps and launch the app. If it does not appear, check the installation result and the package name/version.
-      </li>
-      <li>
-        <strong>If it fails.</strong>
-        <ul>
-          <li>&ldquo;Dependency not found&rdquo; &mdash; install the listed dependency pack first, then retry the app.</li>
-          <li>&ldquo;Certificate&rdquo; or &ldquo;publisher&rdquo; error &mdash; install the matching .cer and retry. For Hermes, use its own signing certificate or build/sign from source.</li>
-          <li>&ldquo;Architecture&rdquo; error &mdash; use the x86 package, not x64/arm64.</li>
-          <li>&ldquo;Already installed&rdquo; or update error &mdash; uninstall the old version or use update/repair; the package family name must match.</li>
-          <li>Still stuck &mdash; deploy from Visual Studio 2022 with the HoloLens 1 / UWP workload to Remote Machine, or use <code>WinAppDeployCmd.exe</code> over USB.</li>
-        </ul>
-      </li>
-      <li>
-        <strong>Browser downloads are not one-click installs.</strong>
-        These are direct file links. Download on a PC and use Device Portal&rsquo;s app picker/upload, or copy the files to the headset over USB/Device Portal. The headset browser can download files, but tapping a downloaded .appx in HoloLens 1 is not the reliable install path.
-      </li>
-    </ol>
-
-    <div class="info">
-      <strong>Visual Studio alternative:</strong> open the app solution, set the build configuration to Master/x86/Remote Machine, point Remote Machine at the headset IP, and deploy. Visual Studio installs the app and launches it. This is useful when Device Portal dependency handling is awkward.
-    </div>
   </section>
 
   <section id="no-build">
@@ -639,7 +728,7 @@
       <li>IKEA models are downloaded at runtime from IKEA/Rotera and can disappear if IKEA changes its catalog or terms. No IKEA model files are bundled.</li>
       <li>Hermes needs a Telegram account and your own API ID/hash. Keep login codes and credentials private.</li>
       <li>The Turbolego test certificate expires on 16 Sep 2027. For long-term use, plan for re-signing/re-release.</li>
-      <li>Links and versions were checked on 15 Dec 2026. GitHub Release assets can change or be removed by the publisher.</li>
+      <li>Static fallback versions were current as of 15 Dec 2026. The page checks GitHub Releases on load (5-minute cache) and shows the result; GitHub Release assets can change or be removed by the publisher.</li>
     </ul>
   </section>
 
@@ -652,24 +741,361 @@
 
 </div>
 
+<noscript>
+  <style>
+    .tab-panel {
+      display: block !important;
+    }
+    .tab-labels {
+      display: none;
+    }
+  </style>
+</noscript>
+
 <script>
 (function () {
-  var status = document.getElementById('browserStatus');
-  if (!status) {
-    return;
+  "use strict";
+
+  function showTab(name) {
+    var panels = document.getElementsByClassName('tab-panel');
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].className = 'tab-panel';
+    }
+    var labels = document.getElementsByClassName('tab');
+    for (var j = 0; j < labels.length; j++) {
+      labels[j].className = 'tab';
+    }
+    var panel = document.getElementById('panel-' + name);
+    var label = document.getElementById('tab-' + name);
+    if (panel) {
+      panel.className = 'tab-panel active';
+    }
+    if (label) {
+      label.className = 'tab active';
+    }
   }
-  var ua = navigator.userAgent;
-  var match = ua.match(/Edge\/([0-9.]+)/);
-  var version = match ? parseFloat(match[1]) : 0;
-  if (version > 0 && version < 20) {
-    status.className = 'status ok';
-    status.innerHTML = '<strong>Edge Legacy ' + match[1] + ' detected.</strong> This page is in its target browser (HoloLens 1 / Edge 1809).';
-  } else if (version > 0) {
-    status.className = 'status warn';
-    status.innerHTML = '<strong>Edge ' + match[1] + ' detected.</strong> This page targets Edge Legacy 1809. Newer Edge may not support the old CSS/JavaScript behaviour used here.';
+  window.showTab = showTab;
+
+  var CACHE_KEY = 'hololens-release-cache-v1';
+  var CACHE_TTL = 5 * 60 * 1000;
+
+  var CONFIG = {
+    ikea: {
+      repo: 'turbolego/HololensIKEA',
+      app: /HololensIKEA_.*_x86\.appx$/i,
+      bundle: /sideload_bundle\.zip$/i,
+      cert: /\.cer$/i,
+      deps: {
+        framework22: /Microsoft\.NET\.Native\.Framework\.2\.2\.appx$/i,
+        runtime22: /Microsoft\.NET\.Native\.Runtime\.2\.2\.appx$/i,
+        vclibs: /Microsoft\.VCLibs\.x86\.14\.00\.appx$/i
+      }
+    },
+    satellite: {
+      repo: 'turbolego/HololensSatelliteViewer',
+      app: /HololensSatelliteViewer_.*_x86\.appx$/i,
+      deps: {
+        framework17: /Microsoft\.NET\.Native\.Framework\.1\.7\.appx$/i,
+        runtime17: /Microsoft\.NET\.Native\.Runtime\.1\.7\.appx$/i,
+        vclibs: /Microsoft\.VCLibs\.x86\.14\.00\.appx$/i
+      }
+    },
+    airplane: {
+      repo: 'turbolego/HololensAirplaneViewer',
+      app: /HololensAirplaneViewer_.*_x86\.appx$/i,
+      deps: {
+        framework17: /Microsoft\.NET\.Native\.Framework\.1\.7\.appx$/i,
+        runtime17: /Microsoft\.NET\.Native\.Runtime\.1\.7\.appx$/i,
+        vclibs: /Microsoft\.VCLibs\.x86\.14\.00\.appx$/i
+      }
+    },
+    hermes: {
+      repo: 'turbolego/HololensHermes',
+      app: /HololensHermes_.*_x86\.msix$/i,
+      deps: {
+        framework22: /Microsoft\.NET\.Native\.Framework\.2\.2\.appx$/i,
+        runtime22: /Microsoft\.NET\.Native\.Runtime\.2\.2\.appx$/i,
+        vclibs: /Microsoft\.VCLibs\.x86\.14\.00\.appx$/i
+      }
+    }
+  };
+
+  function commas(value) {
+    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function formatSize(bytes) {
+    if (bytes >= 1000000) {
+      return (bytes / 1000000).toFixed(1) + ' MB';
+    }
+    if (bytes >= 1000) {
+      return Math.round(bytes / 1000) + ' KB';
+    }
+    return bytes + ' B';
+  }
+
+  function getExt(name) {
+    var dot = name.lastIndexOf('.');
+    return name.substring(dot + 1);
+  }
+
+  function formatDate(value) {
+    var d = new Date(value);
+    if (isNaN(d.getTime())) {
+      return '';
+    }
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return months[d.getUTCMonth()] + ' ' + d.getUTCDate() + ' ' + d.getUTCFullYear();
+  }
+
+  function timestamp() {
+    var d = new Date();
+    return formatDate(d.toISOString()) + ' ' + d.getUTCHours() + ':' + (d.getUTCMinutes() < 10 ? '0' : '') + d.getUTCMinutes() + ' UTC';
+  }
+
+  function findAsset(release, pattern) {
+    var assets = release.assets;
+    if (!assets) {
+      return null;
+    }
+    for (var i = 0; i < assets.length; i++) {
+      if (pattern.test(assets[i].name)) {
+        return assets[i];
+      }
+    }
+    return null;
+  }
+
+  function updateCard(card, release, config) {
+    var app = findAsset(release, config.app);
+    if (app) {
+      var link = card.querySelector('[data-app-link]');
+      if (link) {
+        link.href = app.browser_download_url;
+        link.textContent = 'Download .' + getExt(app.name) + ' (' + formatSize(app.size) + ')';
+      }
+      var version = card.querySelector('[data-version]');
+      if (version) {
+        version.textContent = release.tag_name;
+      }
+      var date = card.querySelector('[data-date]');
+      if (date) {
+        date.textContent = formatDate(release.published_at);
+      }
+      var size = card.querySelector('[data-size]');
+      if (size) {
+        size.textContent = commas(app.size) + ' bytes (' + formatSize(app.size) + ')';
+      }
+      var format = card.querySelector('[data-format]');
+      if (format) {
+        format.textContent = '.' + getExt(app.name);
+      }
+      var rel = card.querySelector('[data-release-link]');
+      if (rel) {
+        rel.href = 'https://github.com/' + config.repo + '/releases/tag/' + release.tag_name;
+        rel.textContent = 'Release notes';
+      }
+    }
+
+    var bundle = card.querySelector('[data-bundle-link]');
+    if (bundle) {
+      var bundleAsset = findAsset(release, config.bundle);
+      if (bundleAsset) {
+        bundle.href = bundleAsset.browser_download_url;
+        bundle.textContent = 'Full sideload bundle (' + formatSize(bundleAsset.size) + ')';
+      } else {
+        bundle.style.display = 'none';
+      }
+    }
+
+    var cert = card.querySelector('[data-cert-link]');
+    if (cert) {
+      var certAsset = findAsset(release, config.cert);
+      if (certAsset) {
+        cert.href = certAsset.browser_download_url;
+      }
+    }
+
+    var deps = card.querySelectorAll('[data-dep-link]');
+    for (var i = 0; i < deps.length; i++) {
+      var key = deps[i].getAttribute('data-dep-link');
+      var pattern = config.deps && config.deps[key];
+      if (!pattern) {
+        continue;
+      }
+      var asset = findAsset(release, pattern);
+      if (asset) {
+        deps[i].href = asset.browser_download_url;
+      }
+    }
+  }
+
+  function setStatus(message, isWarn) {
+    var el = document.getElementById('releaseStatus');
+    if (!el) {
+      return;
+    }
+    el.className = 'status ' + (isWarn ? 'warn' : 'ok');
+    el.innerHTML = message;
+  }
+
+  function setAsOf(message) {
+    var el = document.getElementById('releaseAsOf');
+    if (el) {
+      el.innerHTML = message;
+    }
+  }
+
+  function readCache() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) {
+        return null;
+      }
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.saved || !parsed.releases) {
+        return null;
+      }
+      if (Date.now() - parsed.saved > CACHE_TTL) {
+        return null;
+      }
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeCache(releases) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ saved: Date.now(), releases: releases }));
+    } catch (e) {
+      return false;
+    }
+    return true;
+  }
+
+  function clearCache() {
+    try {
+      localStorage.removeItem(CACHE_KEY);
+    } catch (e) {
+      return;
+    }
+  }
+
+  function getJson(url, onSuccess, onError) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 15000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) {
+        return;
+      }
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          onSuccess(JSON.parse(xhr.responseText));
+        } catch (e) {
+          onError(e);
+        }
+      } else {
+        onError(new Error('HTTP ' + xhr.status));
+      }
+    };
+    xhr.onerror = function () {
+      onError(new Error('Network error'));
+    };
+    xhr.ontimeout = function () {
+      onError(new Error('Timeout'));
+    };
+    xhr.send(null);
+  }
+
+  function applyCache(cached) {
+    var keys = ['ikea', 'satellite', 'airplane', 'hermes'];
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      var card = document.querySelector('[data-app-card="' + key + '"]');
+      if (card && cached.releases[key]) {
+        updateCard(card, cached.releases[key], CONFIG[key]);
+      }
+    }
+    setAsOf('Release data cached from ' + formatDate(cached.saved) + ' (5-minute cache).');
+    setStatus('Using cached release data from ' + formatDate(cached.saved) + '. Press "Check now" for fresh data.', false);
+  }
+
+  function checkVersions(force) {
+    var cached = readCache();
+    if (!force && cached) {
+      applyCache(cached);
+      return;
+    }
+
+    clearCache();
+    setStatus('Checking latest releases from GitHub&hellip;', false);
+    setAsOf('Checking GitHub Releases&hellip;');
+
+    var keys = ['ikea', 'satellite', 'airplane', 'hermes'];
+    var results = {};
+    var pending = 0;
+    var updated = 0;
+    var failed = 0;
+
+    function finish() {
+      pending--;
+      if (pending > 0) {
+        return;
+      }
+      if (failed === 0) {
+        writeCache(results);
+        setStatus('Latest releases checked ' + timestamp() + ' (' + updated + ' of ' + keys.length + ' updated).', false);
+        setAsOf('Latest releases checked ' + timestamp() + '.');
+      } else if (updated === 0) {
+        setStatus('Could not reach GitHub Releases. Showing the static versions above; open a release page to check manually.', true);
+        setAsOf('Latest releases as of 15 Dec 2026 (static fallback; GitHub check failed).');
+      } else {
+        setStatus('Updated ' + updated + ' of ' + keys.length + ' apps. Could not check ' + failed + '; static versions remain for those.', true);
+        setAsOf('Partially updated at ' + timestamp() + '; unchecked entries still show static versions.');
+      }
+    }
+
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      var card = document.querySelector('[data-app-card="' + key + '"]');
+      if (!card) {
+        continue;
+      }
+      pending++;
+      getJson(
+        'https://api.github.com/repos/' + CONFIG[key].repo + '/releases/latest',
+        function (release) {
+          updateCard(card, release, CONFIG[key]);
+          results[key] = release;
+          updated++;
+          finish();
+        },
+        function (err) {
+          failed++;
+          finish();
+        }
+      );
+    }
+  }
+
+  var refresh = document.getElementById('refreshVersions');
+  if (refresh) {
+    refresh.onclick = function (event) {
+      if (event && event.preventDefault) {
+        event.preventDefault();
+      }
+      checkVersions(true);
+      return false;
+    };
+  }
+
+  var cached = readCache();
+  if (cached) {
+    applyCache(cached);
   } else {
-    status.className = 'status warn';
-    status.innerHTML = '<strong>Not Edge Legacy.</strong> This page is designed for HoloLens 1&rsquo;s Edge 1809. It should still render in a modern browser, but test the downloads and instructions in the headset before relying on them.';
+    checkVersions(false);
   }
 })();
 </script>
