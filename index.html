@@ -613,7 +613,7 @@
 
   <section id="apps">
     <h2>Apps &mdash; latest releases</h2>
-    <p class="small">The page checks GitHub Releases on load and updates the version, date, package link, release notes and any dependency/certificate assets included in the newer release. If the check fails, the static versions below remain. All packages are x86 and target <code>Windows.Holographic</code> 10.0.17763 (1809) unless noted. The links are direct file downloads from GitHub Releases; they are not in-page installers. HoloLens 1 has no App Installer &mdash; use Device Portal or Visual Studio. Select <strong>Details</strong> on a row to see the description, images, dependencies and source; the download button stays on the row.</p>
+    <p class="small">The page checks GitHub Releases on load and updates the version, date, package link, release notes and any dependency assets included in the newer release. If the check fails, the static versions below remain. All packages are x86 and target <code>Windows.Holographic</code> 10.0.17763 (1809) unless noted. The links are direct file downloads from GitHub Releases; they are not in-page installers. HoloLens 1 has no App Installer &mdash; use Device Portal or Visual Studio. Select <strong>Details</strong> on a row to see the description, images, dependencies and source; the download button stays on the row.</p>
     <p class="small"><span id="releaseAsOf">Latest releases as of 20 Dec 2026 (static fallback).</span> <a href="#" id="refreshVersions">Check now</a></p>
     <div id="releaseStatus" class="status">Release check needs JavaScript. Static versions below are shown.</div>
 
@@ -664,12 +664,10 @@
                     <ul class="tight"><li>Direct3D 11 / UWP, x86, .NET Native 2.2.</li><li>Educational hobby project. Not affiliated with IKEA; no IKEA models are bundled.</li></ul>
                     <div class="buttons">
                       <a class="btn" data-app-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_1.0.35.0_x86.appx">Download package</a>
-                      <a class="btn secondary" data-bundle-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_1.0.35.0_x86_sideload_bundle.zip">Full sideload bundle</a>
-                      <a class="btn secondary" data-cert-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Certificate (.cer)</a>
                       <a class="btn secondary" href="https://github.com/turbolego/HololensIKEA">Source</a>
                       <a class="btn secondary" data-release-link href="https://github.com/turbolego/HololensIKEA/releases/tag/v1.0.35.0">Release notes</a>
                     </div>
-                    <p class="tiny">The bundle includes the app, the .NET Native 2.2 / VCLibs dependencies and the Turbolego test certificate. If you install manually, use the x86 files. The appx declares dependencies on VCLibs 14.00 and .NET Native Framework/Runtime 2.2.</p>
+                    <p class="tiny">The appx declares dependencies on VCLibs 14.00 and .NET Native Framework/Runtime 2.2. If the installer reports a missing dependency, install the matching package from the links below.</p>
                     <div class="buttons">
                       <a class="btn secondary" data-dep-link="framework22" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Framework.2.2.appx">.NET Native Framework 2.2</a><a class="btn secondary" data-dep-link="runtime22" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Runtime.2.2.appx">Runtime 2.2</a><a class="btn secondary" data-dep-link="vclibs" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a>
                     </div>
@@ -708,8 +706,6 @@
                     <ul class="tight"><li>Direct3D 11 / UWP, x86, .NET Native 1.7.</li><li>The release may ship only the appx. If the dependency links point to v1.0.1, that pack supplies the .NET Native 1.7 Framework/Runtime and VCLibs 14.00 required by the manifest. Install the dependency pack first, then the app. The same 1.7 pack is used by HololensAirplaneViewer.</li></ul>
                     <div class="buttons">
                       <a class="btn" data-app-link href="https://github.com/turbolego/HololensSatelliteViewer/releases/download/v1.0.7.0/HololensSatelliteViewer_1.0.7.0_x86.appx">Download package</a>
-                      
-                      <a class="btn secondary" data-cert-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Certificate (.cer)</a>
                       <a class="btn secondary" href="https://github.com/turbolego/HololensSatelliteViewer">Source</a>
                       <a class="btn secondary" data-release-link href="https://github.com/turbolego/HololensSatelliteViewer/releases/tag/v1.0.7.0">Release notes</a>
                     </div>
@@ -752,8 +748,6 @@
                     <ul class="tight"><li>Direct3D 11 / UWP, x86, .NET Native 1.7.</li><li>The release may ship only the appx. If the dependency links point to HololensSatelliteViewer v1.0.1, that pack supplies the .NET Native 1.7 Framework/Runtime and VCLibs 14.00 required by the manifest. Install the dependency pack first, then the app.</li></ul>
                     <div class="buttons">
                       <a class="btn" data-app-link href="https://github.com/turbolego/HololensAirplaneViewer/releases/download/v1.0.19.0/HololensAirplaneViewer_1.0.19.0_x86.appx">Download package</a>
-                      
-                      <a class="btn secondary" data-cert-link href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Certificate (.cer)</a>
                       <a class="btn secondary" href="https://github.com/turbolego/HololensAirplaneViewer">Source</a>
                       <a class="btn secondary" data-release-link href="https://github.com/turbolego/HololensAirplaneViewer/releases/tag/v1.0.19.0">Release notes</a>
                     </div>
@@ -791,17 +785,15 @@
                 </div>
                 <div class="details-grid">
                   <div class="details-copy">
-                    <div class="warn"><strong>Experimental, not a finished chat client.</strong> The README calls it an incomplete prototype: the Telegram client is implemented but not verified on hardware with a real account. It needs your own Telegram API ID/hash and login. The manifest requires VCLibs 14.00 and .NET Native 2.2 Framework/Runtime; the release may publish only the .msix, so install those dependencies first if they are not included (the 2.2 files from HololensIKEA are the fallback). The release is signed with a per-build self-signed certificate that CI does not publish; if installation stops on a certificate error, build/sign from source or extract the signing certificate from the package.</div>
+                    <div class="warn"><strong>Experimental, not a finished chat client.</strong> The README calls it an incomplete prototype: the Telegram client is implemented but not verified on hardware with a real account. It needs your own Telegram API ID/hash and login. The manifest requires VCLibs 14.00 and .NET Native 2.2 Framework/Runtime; the release may publish only the .msix, so install those dependencies first if they are not included (the 2.2 files from HololensIKEA are the fallback).</div>
                     <p>Spatial assistant / Hermes agent prototype. Direct3D holographic UI with venue selection, calibration, floor-plan and target-marker components, plus an experimental Telegram/TDLib conversation client (phone number + login code, or QR). Incoming .zip hologram packages can be validated and rendered as GLB triangle meshes.</p>
                     <ul class="tight"><li>Direct3D 11 / UWP, x86, .NET Native 2.2, VCLibs 14.00.</li><li>Experimental prototype; not a finished chat client.</li></ul>
                     <div class="buttons">
                       <a class="btn" data-app-link href="https://github.com/turbolego/HololensHermes/releases/download/v1.0.38.0/HololensHermes_1.0.38.0_x86.msix">Download package</a>
-                      
-                      
                       <a class="btn secondary" href="https://github.com/turbolego/HololensHermes">Source</a>
                       <a class="btn secondary" data-release-link href="https://github.com/turbolego/HololensHermes/releases/tag/v1.0.38.0">Release notes</a>
                     </div>
-                    <p class="tiny">The manifest requires VCLibs 14.00 and .NET Native 2.2 Framework/Runtime. The release may publish only the .msix; install the dependencies first if they are not included. The signing certificate is not published; if installation stops on a certificate error, build/sign from source or extract the certificate from the package.</p>
+                    <p class="tiny">The manifest requires VCLibs 14.00 and .NET Native 2.2 Framework/Runtime. The release may publish only the .msix; install the dependencies first if they are not included.</p>
                     <div class="buttons">
                       <a class="btn secondary" data-dep-link="framework22" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Framework.2.2.appx">.NET Native Framework 2.2</a><a class="btn secondary" data-dep-link="runtime22" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.NET.Native.Runtime.2.2.appx">Runtime 2.2</a><a class="btn secondary" data-dep-link="vclibs" href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a>
                     </div>
@@ -835,17 +827,14 @@
                 </div>
                 <div class="details-grid">
                   <div class="details-copy">
-                    <div class="info"><strong>Hobby/test build with a per-build certificate.</strong> The package is signed with a self-signed certificate generated for this release; <code>HololensGo_TemporaryKey.cer</code> is included and is valid from 29 Oct 2026 to 29 Oct 2027. It is different from the shared Turbolego certificate used by IKEA, Satellite and Airplane. Rebuilding the app changes the certificate. This is not a Store product.</div>
                     <p>Pok&eacute;mon Go-inspired game for HoloLens 1: catch Steamboat Willie Mickey Mouse by throwing potatoes. Spatial mapping spawns a textured GLB Mickey ~1.5m ahead; air-tap, clicker or controller throws launch potatoes with ballistic physics, floor bounces and a five-second lifetime. Hits advance score/combo, miss resets the combo, and Mickey drifts, bobs and respawns. Custom Direct3D 11 / SharpDX, .NET 5 IL compilation, and a deterministic game-session core with unit tests.</p>
                     <ul class="tight"><li>x86 UWP, .NET 5 / .NET Native 1.3 Framework + 1.4 Runtime, VCLibs 14.00.</li><li>Build date 29 Oct 2026 (commit 1ab81f4); release published 20 Dec 2026. No GitHub Releases existed before this release.</li></ul>
                     <div class="buttons">
                       <a class="btn" data-app-link href="https://github.com/turbolego/HololensGo/releases/download/v1.0.0.0/HololensGo_1.0.0.0_x86.appx">Download package</a>
-                      
-                      <a class="btn secondary" data-cert-link href="https://github.com/turbolego/HololensGo/releases/download/v1.0.0.0/HololensGo_TemporaryKey.cer">Certificate (.cer)</a>
                       <a class="btn secondary" href="https://github.com/turbolego/HololensGo">Source</a>
                       <a class="btn secondary" data-release-link href="https://github.com/turbolego/HololensGo/releases/tag/v1.0.0.0">Release notes</a>
                     </div>
-                    <p class="tiny">Install the certificate (if prompted), then the .NET Native 1.3 Framework, 1.4 Runtime and VCLibs 14.00 dependencies, then HololensGo_1.0.0.0_x86.appx. Use Device Portal > Apps > Deploy apps or Visual Studio. HoloLens 1 has no App Installer. The appx declares dependencies on VCLibs 14.0.0 and .NET Native Framework 1.3 / Runtime 1.4.</p>
+                    <p class="tiny">Install the .NET Native 1.3 Framework, 1.4 Runtime and VCLibs 14.00 dependencies, then HololensGo_1.0.0.0_x86.appx. Use Device Portal > Apps > Deploy apps or Visual Studio. HoloLens 1 has no App Installer. The appx declares dependencies on VCLibs 14.0.0 and .NET Native Framework 1.3 / Runtime 1.4.</p>
                     <div class="buttons">
                       <a class="btn secondary" data-dep-link="framework13" href="https://github.com/turbolego/HololensGo/releases/download/v1.0.0.0/Microsoft.NET.Native.Framework.1.3.appx">.NET Native Framework 1.3</a><a class="btn secondary" data-dep-link="runtime14" href="https://github.com/turbolego/HololensGo/releases/download/v1.0.0.0/Microsoft.NET.Native.Runtime.1.4.appx">Runtime 1.4</a><a class="btn secondary" data-dep-link="vclibs" href="https://github.com/turbolego/HololensGo/releases/download/v1.0.0.0/Microsoft.VCLibs.x86.14.00.appx">VCLibs 14.00</a>
                     </div>
@@ -917,15 +906,11 @@
           </li>
           <li>
             <strong>Connect from a PC.</strong>
-            On a PC browser, open <code>https://&lt;HOLOLENS-IP&gt;</code>. Accept the self-signed certificate warning. Create a Device Portal username and password, using the PIN shown on the HoloLens when prompted.
-          </li>
-          <li>
-            <strong>Install the test certificate (once).</strong>
-            In Device Portal, open the Apps / Apps manager page, find Deploy apps &gt; Install Certificate, choose <code>HololensIKEA_TemporaryKey.cer</code>, and install it. This installs the Turbolego test certificate (CN=BB1A7F2A-A87C-44C8-8C14-84C6486E7E75). Only install certificates you trust, on your own device.
+            On a PC browser, open <code>https://&lt;HOLOLENS-IP&gt;</code>. Accept the browser security warning. Create a Device Portal username and password, using the PIN shown on the HoloLens when prompted.
           </li>
           <li>
             <strong>Install dependencies, then the app.</strong>
-            In Device Portal, open Apps &gt; Deploy apps / App Package and choose the app&rsquo;s <code>.appx</code> or <code>.msix</code>. If prompted, include the dependency files and the certificate. If the app fails, install the dependency pack first (VCLibs 14.00 plus the matching .NET Native Framework/Runtime), then install the app again. All packages are x86; HoloLens 1 takes x86 only.
+            In Device Portal, open Apps &gt; Deploy apps / App Package and choose the app&rsquo;s <code>.appx</code> or <code>.msix</code>. If prompted, include the dependency files. If the app fails, install the dependency pack first (VCLibs 14.00 plus the matching .NET Native Framework/Runtime), then install the app again. All packages are x86; HoloLens 1 takes x86 only.
           </li>
           <li>
             <strong>Launch it.</strong>
@@ -935,7 +920,6 @@
             <strong>If it fails.</strong>
             <ul>
               <li>&ldquo;Dependency not found&rdquo; &mdash; install the listed dependency pack first, then retry the app.</li>
-              <li>&ldquo;Certificate&rdquo; or &ldquo;publisher&rdquo; error &mdash; install the matching .cer and retry. For Hermes, use its own signing certificate or build/sign from source.</li>
               <li>&ldquo;Architecture&rdquo; error &mdash; use the x86 package, not x64/arm64.</li>
               <li>&ldquo;Already installed&rdquo; or update error &mdash; uninstall the old version or use update/repair; the package family name must match.</li>
               <li>Still stuck &mdash; deploy from Visual Studio 2022 with the HoloLens 1 / UWP workload to Remote Machine, or use <code>WinAppDeployCmd.exe</code> over USB.</li>
@@ -955,8 +939,8 @@
   </section>
 
   <section id="deps">
-    <h2>Dependencies and certificate</h2>
-    <p>Install the dependency packages before the app if the app installer reports a missing dependency. All versions below are what the published manifests require. The Turbolego test certificate is the same publisher identity for HololensIKEA, HololensSatelliteViewer and HololensAirplaneViewer. The app cards above link to the assets included in the newest release when they are present; otherwise they use the curated fallback releases listed here.</p>
+    <h2>Dependencies</h2>
+    <p>Install the dependency packages before the app if the app installer reports a missing dependency. All versions below are what the published manifests require. The app cards above link to the dependency assets included in the newest release when they are present; otherwise they use the curated fallback releases listed here.</p>
 
     <table>
       <thead>
@@ -1005,30 +989,8 @@
           <td>1.4.24201.0</td>
           <td><a href="https://github.com/turbolego/HololensGo/releases/download/v1.0.0.0/Microsoft.NET.Native.Runtime.1.4.appx">Download .appx</a></td>
         </tr>
-        <tr>
-          <td>Turbolego shared test certificate</td>
-          <td>IKEA, Satellite, Airplane</td>
-          <td>CN=BB1A7F2A-A87C-44C8-8C14-84C6486E7E75<br>valid 16 Sep 2026 &ndash; 16 Sep 2027</td>
-          <td><a href="https://github.com/turbolego/HololensIKEA/releases/download/v1.0.35.0/HololensIKEA_TemporaryKey.cer">Download .cer</a></td>
-        </tr>
-        <tr>
-          <td>Turbolego HololensGo certificate</td>
-          <td>HololensGo</td>
-          <td>CN=BB1A7F2A-A87C-44C8-8C14-84C6486E7E75<br>valid 29 Oct 2026 &ndash; 29 Oct 2027</td>
-          <td><a href="https://github.com/turbolego/HololensGo/releases/download/v1.0.0.0/HololensGo_TemporaryKey.cer">Download .cer</a></td>
-        </tr>
       </tbody>
     </table>
-
-    <div class="danger">
-      <strong>Hermes certificate:</strong> Hermes .msix releases are signed with a per-build, self-signed certificate (v1.0.36.0 used CN=8388F87F-3AFB-49F1-B35B-3E069B68EEAE), and CI does not publish that certificate. If the installer refuses the package on a certificate error, build and sign from the repository or extract the signing certificate from the .msix. Do not install a certificate you do not trust.
-    </div>
-
-    <div class="info">
-      <strong>HololensGo certificate:</strong> HololensGo v1.0.0.0 is signed with a per-build self-signed certificate. The certificate is included in the release as <code>HololensGo_TemporaryKey.cer</code> and is valid from 29 Oct 2026 to 29 Oct 2027. It is different from the shared Turbolego certificate used by HololensIKEA, HololensSatelliteViewer and HololensAirplaneViewer. If you rebuild the app, the certificate changes; install the new certificate and sign/re-release as needed.
-    </div>
-
-    <p class="tiny">Certificate file: <code>HololensIKEA_TemporaryKey.cer</code>, subject/issuer <code>CN=BB1A7F2A-A87C-44C8-8C14-84C6486E7E75</code>, self-signed, valid from 16 Sep 2026 to 16 Sep 2027. It is a local sideload test certificate, not a public CA certificate.</p>
   </section>
 
   <section id="no-build">
@@ -1054,13 +1016,11 @@
   <section>
     <h2>Notes and limits</h2>
     <ul>
-      <li>Packages are hobby/test builds, not Store products. Sideloading requires Developer Mode and a trusted test certificate. Test before relying on an app.</li>
+      <li>Packages are hobby/test builds, not Store products. Sideloading requires Developer Mode. Test before relying on an app.</li>
       <li>HoloLens 1 has no dedicated GPS chip. Satellite and airplane apps use OS-inferred location; accuracy depends on the device and environment.</li>
       <li>Satellite data comes from CelesTrak; airplane data comes from OpenSky Network. Both depend on internet connectivity and the providers&rsquo; availability.</li>
       <li>IKEA models are downloaded at runtime from IKEA/Rotera and can disappear if IKEA changes its catalog or terms. No IKEA model files are bundled.</li>
       <li>Hermes needs a Telegram account and your own API ID/hash. Keep login codes and credentials private.</li>
-      <li>The shared Turbolego test certificate expires on 16 Sep 2027; the HololensGo per-build certificate expires on 29 Oct 2027. For long-term use, plan for re-signing/re-release.</li>
-      <li>HololensGo is a hobby/test build signed with a per-build certificate; the certificate is included in the release but changes on every rebuild. It is not a Store product.</li>
       <li>Static fallback versions were current as of 20 Dec 2026. The page checks GitHub Releases on load (5-minute cache) and shows the result; GitHub Release assets can change or be removed by the publisher.</li>
     </ul>
   </section>
@@ -1141,8 +1101,6 @@
     ikea: {
       repo: 'turbolego/HololensIKEA',
       app: /HololensIKEA_.*_x86\.appx$/i,
-      bundle: /sideload_bundle\.zip$/i,
-      cert: /\.cer$/i,
       deps: {
         framework22: /Microsoft\.NET\.Native\.Framework\.2\.2\.appx$/i,
         runtime22: /Microsoft\.NET\.Native\.Runtime\.2\.2\.appx$/i,
@@ -1152,7 +1110,6 @@
     satellite: {
       repo: 'turbolego/HololensSatelliteViewer',
       app: /HololensSatelliteViewer_.*_x86\.appx$/i,
-      cert: /\.cer$/i,
       deps: {
         framework17: /Microsoft\.NET\.Native\.Framework\.1\.7\.appx$/i,
         runtime17: /Microsoft\.NET\.Native\.Runtime\.1\.7\.appx$/i,
@@ -1162,7 +1119,6 @@
     airplane: {
       repo: 'turbolego/HololensAirplaneViewer',
       app: /HololensAirplaneViewer_.*_x86\.appx$/i,
-      cert: /\.cer$/i,
       deps: {
         framework17: /Microsoft\.NET\.Native\.Framework\.1\.7\.appx$/i,
         runtime17: /Microsoft\.NET\.Native\.Runtime\.1\.7\.appx$/i,
@@ -1181,7 +1137,6 @@
     holosgo: {
       repo: 'turbolego/HololensGo',
       app: /HololensGo_.*_x86\.appx$/i,
-      cert: /\.cer$/i,
       deps: {
         framework13: /Microsoft\.NET\.Native\.Framework\.1\.3\.appx$/i,
         runtime14: /Microsoft\.NET\.Native\.Runtime\.1\.4\.appx$/i,
@@ -1264,29 +1219,6 @@
       for (var r = 0; r < rels.length; r++) {
         rels[r].href = 'https://github.com/' + config.repo + '/releases/tag/' + release.tag_name;
         rels[r].textContent = 'Release notes';
-      }
-    }
-
-    if (config.bundle) {
-      var bundles = card.querySelectorAll('[data-bundle-link]');
-      for (var b = 0; b < bundles.length; b++) {
-        var bundleAsset = findAsset(release, config.bundle);
-        if (bundleAsset) {
-          bundles[b].href = bundleAsset.browser_download_url;
-          bundles[b].textContent = 'Full sideload bundle (' + formatSize(bundleAsset.size) + ')';
-        } else {
-          bundles[b].style.display = 'none';
-        }
-      }
-    }
-
-    if (config.cert) {
-      var certs = card.querySelectorAll('[data-cert-link]');
-      for (var c = 0; c < certs.length; c++) {
-        var certAsset = findAsset(release, config.cert);
-        if (certAsset) {
-          certs[c].href = certAsset.browser_download_url;
-        }
       }
     }
 
