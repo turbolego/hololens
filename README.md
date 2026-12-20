@@ -11,7 +11,7 @@ On load, the page calls GitHub's `/releases/latest` endpoint for each public app
 ## Contents
 
 - `index.html` — app catalog with direct `.appx` / `.msix` links, dependency packages, the Turbolego test certificate, and Device Portal sideload instructions.
-- `assets/` — HoloLens screenshots used by the app cards.
+- `assets/` — HoloLens screenshots, store listing images and app icons used in the expandable app details.
 - `.nojekyll` — serve files as-is.
 
 ## Public apps with packaged builds
@@ -22,13 +22,21 @@ On load, the page calls GitHub's `/releases/latest` endpoint for each public app
 | HololensSatelliteViewer | v1.0.7.0 | x86 `.appx`; .NET Native 1.7 / VCLibs dependencies are in v1.0.1 |
 | HololensAirplaneViewer | v1.0.19.0 | x86 `.appx`; .NET Native 1.7 / VCLibs dependencies are in HololensSatelliteViewer v1.0.1 |
 | HololensHermes | v1.0.38.0 | x86 `.msix`; needs VCLibs 14 and .NET Native 2.2 dependencies; experimental prototype |
+| HololensGo | v1.0.0.0 | x86 `.appx`; .NET Native 1.3 Framework/Runtime and VCLibs 14.00 dependencies; per-build test certificate included |
 
-`HololensGo` has source but no GitHub Release. Private repositories are not linked from this public page.
+`HololensEmulatorPatch` is a tool for the HoloLens emulator (not HoloLens 1 hardware) and is listed below. Private repositories are not linked from this public page.
+
+## Repositories without packaged builds
+
+| Repository | Status |
+| --- | --- |
+| HoloLensEmulatorPatch | Emulator control patch/tools; publishes `.msix` releases (latest v1.5.0.0). Not a HoloLens 1 hardware app. |
 
 ## Notes
 
 - HoloLens 1 has no App Installer. Use the Windows Device Portal (Apps > Deploy apps) or Visual Studio / `WinAppDeployCmd.exe` to install.
 - All published apps are x86 and target `Windows.Holographic` 10.0.17763 (1809) or later.
-- The Turbolego test certificate (`CN=BB1A7F2A-A87C-44C8-8C14-84C6486E7E75`) is valid from 16 Sep 2026 to 16 Sep 2027.
+- The shared Turbolego test certificate (`CN=BB1A7F2A-A87C-44C8-8C14-84C6486E7E75`) is valid from 16 Sep 2026 to 16 Sep 2027. HololensGo uses a separate per-build certificate (`HololensGo_TemporaryKey.cer`) valid from 29 Oct 2026 to 29 Oct 2027.
+- HololensGo is a hobby/test build signed with that per-build certificate; rebuilding the app changes the certificate. It is not a Store product.
 - Hermes is an incomplete prototype and its release is signed with a per-build certificate that CI does not publish.
-- Package links and versions were checked on 15 Dec 2026.
+- Package links and versions were checked on 20 Dec 2026.
