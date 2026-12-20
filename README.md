@@ -26,11 +26,11 @@ On load, the page calls GitHub's `/releases/latest` endpoint for each public app
 
 `HololensEmulatorPatch` is a tool for the HoloLens emulator (not HoloLens 1 hardware) and is listed below. Private repositories are not linked from this public page.
 
-## Repositories without packaged builds
+## Other HoloLens repositories
 
 | Repository | Status |
 | --- | --- |
-| HoloLensEmulatorPatch | Emulator control patch/tools; publishes `.msix` releases (latest v1.5.0.0). Not a HoloLens 1 hardware app. |
+| HoloLensEmulatorPatch | Emulator control patch/tools; publishes `.msix` releases for the emulator (latest v1.5.0.0). Not a HoloLens 1 hardware app. |
 
 ## Notes
 
